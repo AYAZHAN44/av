@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AutoKZ — Қазақстанның №1 Авто Маркеті</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --black:#080808;
+  --black2:#0f0f0f;
+  --black3:#141414;
+  --black4:#1a1a1a;
+  --gray1:#242424;
+  --gray2:#2e2e2e;
+  --gray3:#3a3a3a;
+  --gray4:#4a4a4a;
+  --gray5:#6b6b6b;
+  --gray6:#8a8a8a;
+  --gray7:#b0b0b0;
+  --gray8:#d4d4d4;
+  --white:#f5f5f3;
+  --white2:#e8e8e6;
+  --accent:#c8b89a;
+  --accent2:#a89070;
+  --accent3:rgba(200,184,154,.12);
+  --accent4:rgba(200,184,154,.06);
+  --red:#c0392b;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.12);
+  --border3:rgba(200,184,154,.2);
+  --radius:4px;
+  --radius2:2px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--black2)}::-webkit-scrollbar-thumb{background:var(--gray3)}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;transition:opacity .6s}
+.loader-logo{font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:8px;color:var(--white);position:relative}
+.loader-logo em{color:var(--accent);font-style:normal}
+.loader-sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--gray5);letter-spacing:6px;text-transform:uppercase}
+.loader-bar{width:160px;height:1px;background:var(--gray2);overflow:hidden;margin-top:8px}
+.loader-fill{height:100%;background:var(--accent);animation:lfill 1.8s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes lfill{0%{width:0}100%{width:100%}}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.4}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;background:rgba(8,8,8,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;height:64px;gap:12px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);text-decoration:none;flex-shrink:0;line-height:1}
+.logo em{color:var(--accent);font-style:normal}
+.logo-sep{width:1px;height:24px;background:var(--gray3);margin:0 20px;flex-shrink:0}
+nav{display:flex;gap:0}
+nav a{color:var(--gray6);text-decoration:none;font-size:12px;font-weight:600;padding:6px 16px;letter-spacing:1.5px;text-transform:uppercase;border-right:1px solid var(--border);transition:color .2s;font-family:'Barlow Condensed',sans-serif}
+nav a:first-child{border-left:1px solid var(--border)}
+nav a:hover{color:var(--white)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.phone-link{color:var(--accent);font-size:11px;font-weight:500;text-decoration:none;font-family:'DM Mono',monospace;letter-spacing:.5px;padding:0 12px}
+.lang-switch{display:flex;border:1px solid var(--border);border-radius:var(--radius2)}
+.lang-btn{background:none;border:none;color:var(--gray5);padding:6px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s;letter-spacing:1px;border-right:1px solid var(--border)}
+.lang-btn:last-child{border-right:none}
+.lang-btn.active{background:var(--accent);color:var(--black)}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--gray7);padding:7px 16px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-wa-header{background:var(--white);color:var(--black);padding:8px 18px;font-size:11px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:6px;letter-spacing:1px;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;transition:all .2s}
+.btn-wa-header:hover{background:var(--accent);color:var(--black)}
+.menu-toggle{display:none;background:none;border:1px solid var(--border2);color:var(--white);width:40px;height:40px;font-size:18px;align-items:center;justify-content:center;cursor:pointer}
+
+/* DRAWER */
+.drawer{position:fixed;inset:0;z-index:300;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-bg{position:absolute;inset:0;background:rgba(0,0,0,.8)}
+.drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(90vw,300px);background:var(--black2);border-left:1px solid var(--border);transform:translateX(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:20px;display:flex;flex-direction:column;gap:6px}
+.drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-panel a,.drawer-panel .drawer-link{display:block;padding:12px 16px;border:1px solid var(--border);color:var(--white);text-decoration:none;font-weight:600;font-size:13px;background:none;width:100%;text-align:left;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all .15s}
+.drawer-panel a:hover,.drawer-panel .drawer-link:hover{border-color:var(--accent);color:var(--accent)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:end;overflow:hidden;padding-top:64px}
+.hero-left{position:relative;z-index:2;padding:80px 48px 80px 48px;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 64px)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--accent);padding:0;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:40px;font-family:'DM Mono',monospace}
+.live-dot{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:blink 2s ease infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,9vw,140px);line-height:.88;letter-spacing:2px;margin-bottom:32px}
+.hero h1 .t1{display:block;color:var(--gray5);font-size:clamp(36px,4vw,58px);letter-spacing:4px;margin-bottom:4px}
+.hero h1 .t2{display:block;color:var(--white)}
+.hero h1 .t3{display:block;color:transparent;-webkit-text-stroke:1px var(--gray4);font-size:clamp(56px,7vw,100px)}
+.hero-desc{font-size:15px;color:var(--gray6);line-height:1.75;margin-bottom:48px;max-width:440px;font-weight:400}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary{background:var(--white);color:var(--black);padding:14px 32px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .2s}
+.btn-primary:hover{background:var(--accent);color:var(--black)}
+.btn-secondary{background:transparent;color:var(--gray7);padding:14px 32px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .2s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);width:fit-content}
+.stat{padding:20px 24px;text-align:left;border-right:1px solid var(--border)}.stat:last-child{border-right:none}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--white);line-height:1;letter-spacing:1px}
+.stat-l{font-size:9px;color:var(--gray5);text-transform:uppercase;letter-spacing:2px;margin-top:4px;font-family:'DM Mono',monospace}
+.hero-right{position:relative;height:calc(100vh - 64px);overflow:hidden}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--black) 0%,transparent 40%);z-index:1;pointer-events:none}
+.hero-right::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(180deg,transparent,var(--black));z-index:1;pointer-events:none}
+.hero-img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1);opacity:.5}
+.hero-img-overlay{position:absolute;inset:0;background:rgba(8,8,8,.3);z-index:0}
+.hero-num{position:absolute;top:40px;right:40px;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:180px;color:rgba(255,255,255,.03);letter-spacing:-8px;line-height:1;pointer-events:none;user-select:none}
+.scroll-hint{position:absolute;bottom:40px;left:48px;display:flex;align-items:center;gap:12px;color:var(--gray5);font-size:9px;letter-spacing:4px;text-transform:uppercase;font-family:'DM Mono',monospace;z-index:3}
+.scroll-line{width:40px;height:1px;background:var(--gray4);overflow:hidden;position:relative}
+.scroll-line::after{content:'';position:absolute;inset:0;background:var(--accent);transform:translateX(-100%);animation:ls 2.5s ease infinite}
+@keyframes ls{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:0}
+.section-wrap{padding:80px 48px;max-width:1400px;margin:0 auto}
+.section-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:12px;flex-wrap:wrap}
+.section-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--gray5);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--accent)}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4vw,64px);color:var(--white);line-height:.95;letter-spacing:1px}
+.section-title span{color:var(--accent)}
+.section-sub{font-size:13px;color:var(--gray5);margin-top:8px;font-weight:400}
+.see-all{color:var(--gray6);font-size:10px;font-weight:600;text-decoration:none;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--border);padding:10px 20px;font-family:'Barlow Condensed',sans-serif;transition:all .2s;white-space:nowrap}
+.see-all:hover{border-color:var(--accent);color:var(--accent)}
+
+/* FILTER */
+.filter-bar{display:flex;gap:0;margin-bottom:36px;flex-wrap:wrap;border:1px solid var(--border);width:fit-content;max-width:100%}
+.ftab{background:none;border:none;border-right:1px solid var(--border);color:var(--gray5);padding:10px 22px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .15s}
+.ftab:last-child{border-right:none}
+.ftab.active,.ftab:hover{background:var(--white);color:var(--black)}
+
+/* CAR CARDS */
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border)}
+.car-card{background:var(--black);transition:all .3s;position:relative;cursor:pointer}
+.car-card:hover{background:var(--black3);z-index:2}
+.car-thumb{position:relative;height:210px;overflow:hidden;background:var(--black2)}
+.car-thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:all .5s;opacity:.7}
+.car-card:hover .car-thumb img{filter:grayscale(60%);opacity:.85;transform:scale(1.04)}
+.car-thumb::after{content:'';position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(180deg,transparent,var(--black));pointer-events:none}
+.car-badges{position:absolute;top:0;left:0;display:flex;gap:0;z-index:2}
+.badge{padding:5px 10px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace}
+.b-new{background:var(--white);color:var(--black)}
+.b-hot{background:var(--accent);color:var(--black)}
+.b-credit{background:var(--gray2);color:var(--gray7);border-right:1px solid var(--border)}
+.fav-btn{position:absolute;top:12px;right:12px;z-index:2;width:32px;height:32px;background:rgba(8,8,8,.8);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .2s;color:var(--gray5);backdrop-filter:blur(4px)}
+.fav-btn:hover,.fav-btn.fav-on{color:var(--accent);border-color:var(--accent)}
+.car-body{padding:20px}
+.car-name{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--white);margin-bottom:4px;letter-spacing:.5px;line-height:1}
+.car-year-row{display:flex;gap:16px;font-size:10px;color:var(--gray5);margin-bottom:16px;font-family:'DM Mono',monospace;letter-spacing:.5px}
+.car-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);margin-bottom:16px;letter-spacing:.5px;line-height:1}
+.car-price em{font-size:14px;color:var(--gray5);font-style:normal;font-family:'DM Mono',monospace;margin-left:4px}
+.car-specs-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.spec-tag{background:transparent;color:var(--gray5);font-size:9px;font-weight:600;padding:4px 10px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--border);font-family:'DM Mono',monospace}
+.car-actions{display:flex;gap:8px}
+.btn-order{flex:1;background:var(--white);color:var(--black);padding:12px;font-size:10px;font-weight:700;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .2s}
+.btn-order:hover{background:var(--accent)}
+.btn-wa-card{background:transparent;color:var(--gray5);padding:12px 14px;border:1px solid var(--border);text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:17px;transition:all .2s}
+.btn-wa-card:hover{border-color:var(--accent);color:var(--accent)}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border)}
+.feat-card{background:var(--black);padding:32px 28px;transition:all .3s;position:relative;overflow:hidden}
+.feat-card:hover{background:var(--black3)}
+.feat-icon{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--gray3);line-height:1;margin-bottom:20px;letter-spacing:1px}
+.feat-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--white);margin-bottom:10px;letter-spacing:.5px}
+.feat-desc{font-size:12px;color:var(--gray5);line-height:1.75;font-weight:400}
+.feat-stat{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--accent);margin-top:20px;letter-spacing:1px;line-height:1}
+
+/* MAP */
+.map-layout{display:grid;grid-template-columns:1fr 1.5fr;border:1px solid var(--border)}
+.map-info{padding:48px}
+.map-info h2{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--white);margin-bottom:36px;letter-spacing:1px;line-height:.95}
+.map-info h2 span{color:var(--accent)}
+.info-row{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.info-row:last-of-type{border-bottom:none}
+.info-icon{width:36px;height:36px;background:var(--gray1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.info-text strong{display:block;font-size:11px;font-weight:700;color:var(--gray7);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;font-family:'DM Mono',monospace}
+.info-text span{font-size:13px;color:var(--gray5);line-height:1.65}
+.info-text a{color:var(--accent);text-decoration:none}
+.wa-cta{background:var(--black2);border:1px solid var(--border);padding:24px;margin-top:24px}
+.wa-cta p{font-size:12px;color:var(--gray5);margin-bottom:16px;line-height:1.7}
+.btn-wa-big{background:var(--white);color:var(--black);padding:12px 28px;font-size:11px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .2s}
+.btn-wa-big:hover{background:var(--accent)}
+.map-embed-wrap{min-height:420px;position:relative;filter:grayscale(100%) contrast(.9)}
+.map-embed-wrap iframe{width:100%;height:100%;min-height:420px;border:0}
+
+/* REVIEWS */
+.reviews-rail{display:flex;gap:1px;overflow-x:auto;padding-bottom:0;scrollbar-width:none;background:var(--border)}
+.reviews-rail::-webkit-scrollbar{display:none}
+.rev-card{flex-shrink:0;width:320px;background:var(--black);padding:28px;transition:all .25s}
+.rev-card:hover{background:var(--black3)}
+.rev-stars{color:var(--accent);font-size:12px;margin-bottom:14px;letter-spacing:3px}
+.rev-text{font-size:13px;color:var(--gray5);line-height:1.8;margin-bottom:20px;font-weight:400}
+.rev-author{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--border)}
+.rev-avatar{width:36px;height:36px;background:var(--gray2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gray7);flex-shrink:0;letter-spacing:1px}
+.rev-name{font-weight:600;font-size:13px;color:var(--white);font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px}
+.rev-date{font-size:10px;color:var(--gray5);font-family:'DM Mono',monospace;margin-top:2px}
+.rev-car-tag{font-size:10px;color:var(--accent);margin-top:3px;font-family:'DM Mono',monospace}
+.add-rev-btn{background:var(--white);color:var(--black);padding:12px 28px;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.add-rev-btn:hover{background:var(--accent)}
+
+/* CTA */
+.cta-box{background:var(--black2);border:1px solid var(--border);padding:80px 64px;text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-1px;left:20%;right:20%;height:1px;background:var(--accent)}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6vw,88px);color:var(--white);margin-bottom:16px;letter-spacing:2px;line-height:.92}
+.cta-title span{color:var(--accent)}
+.cta-desc{font-size:15px;color:var(--gray5);margin-bottom:40px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.75;font-weight:400}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--black2);border-top:1px solid var(--border);padding:64px 48px 28px}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--white);display:inline-block;margin-bottom:16px}
+.footer-logo em{color:var(--accent);font-style:normal}
+.footer-desc{font-size:12px;color:var(--gray5);line-height:1.8;margin-bottom:24px;font-weight:400}
+.socials{display:flex;gap:6px}
+.soc{width:34px;height:34px;background:var(--gray1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--gray5);text-decoration:none;font-weight:700;font-family:'DM Mono',monospace;transition:all .2s}
+.soc:hover{border-color:var(--accent);color:var(--accent)}
+.fc h4{font-family:'DM Mono',monospace;font-size:9px;font-weight:500;color:var(--gray4);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.fc a{display:block;color:var(--gray5);text-decoration:none;font-size:12px;margin-bottom:10px;transition:color .15s;font-weight:400}
+.fc a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10px;color:var(--gray4);font-family:'DM Mono',monospace;letter-spacing:.5px}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.wa-tip{background:var(--black3);border:1px solid var(--border2);color:var(--white);padding:8px 14px;font-size:11px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(8px);transition:all .2s;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
+.wa-float:hover .wa-tip{opacity:1;transform:translateX(0)}
+.wa-circle{width:52px;height:52px;background:var(--white);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .2s}
+.wa-circle:hover{background:var(--accent)}
+.wa-circle svg{width:24px;height:24px}
+
+/* TOAST */
+.toast{position:fixed;top:80px;right:20px;z-index:800;background:var(--black2);border:1px solid var(--border2);padding:12px 20px;font-size:12px;font-weight:600;color:var(--white);display:flex;align-items:center;gap:8px;transform:translateX(130%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);max-width:min(90vw,360px);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
+.toast.show{transform:translateX(0)}.toast.err{border-color:rgba(192,57,43,.5);color:#e74c3c}
+
+/* OVERLAYS */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px)}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--black2);border:1px solid var(--border2);padding:36px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform .3s}
+.overlay.open .modal{transform:translateY(0)}
+.modal-close{float:right;background:none;border:none;color:var(--gray5);font-size:20px;cursor:pointer;transition:color .2s;line-height:1}
+.modal-close:hover{color:var(--white)}
+.modal h3{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);margin-bottom:4px;letter-spacing:1px}
+.modal-sub{font-size:10px;color:var(--accent);margin-bottom:28px;font-weight:600;font-family:'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:9px;font-weight:700;color:var(--gray5);margin-bottom:6px;letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--black);border:1px solid var(--border);color:var(--white);padding:12px 16px;font-size:13px;font-family:'Barlow',sans-serif;font-weight:400;outline:none;transition:border-color .2s;border-radius:0}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group select option{background:var(--black2)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-submit{width:100%;background:var(--white);color:var(--black);padding:14px;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:8px;transition:all .2s}
+.btn-submit:hover{background:var(--accent)}
+.auth-tabs{display:flex;border:1px solid var(--border);margin-bottom:24px}
+.auth-tab{flex:1;padding:10px;border:none;border-right:1px solid var(--border);background:transparent;color:var(--gray5);font-size:11px;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.auth-tab:last-child{border-right:none}
+.auth-tab.active{background:var(--white);color:var(--black)}
+.star-row{display:flex;gap:4px;margin-bottom:4px}
+.star-btn{background:none;border:none;font-size:26px;color:var(--gray3);transition:all .1s;cursor:pointer;line-height:1}
+.star-btn.on{color:var(--accent)}
+.user-badge{display:flex;align-items:center;gap:6px;background:var(--gray1);border:1px solid var(--border);padding:6px 14px;font-size:11px;font-weight:700;color:var(--white);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
+.u-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.lang-note{display:inline-block;background:var(--gray1);border:1px solid var(--border);padding:4px 12px;font-size:9px;color:var(--gray5);font-family:'DM Mono',monospace;letter-spacing:.5px}
+
+/* ADMIN */
+.admin-overlay .modal{max-width:960px}
+.admin-tabs{display:flex;border:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap}
+.atab{background:transparent;border:none;border-right:1px solid var(--border);color:var(--gray5);padding:10px 20px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;transition:all .15s}
+.atab:last-child{border-right:none}
+.atab.active{background:var(--white);color:var(--black)}
+.atab.danger{color:#e74c3c}
+.atab.danger:hover{background:rgba(192,57,43,.12)}
+.leads-list,.admin-cars-list{display:flex;flex-direction:column;gap:1px;max-height:480px;overflow-y:auto;background:var(--border)}
+.lead-card{background:var(--black);padding:16px 20px}
+.lead-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.lead-name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--white);letter-spacing:.5px}
+.lead-phone{font-family:'DM Mono',monospace;font-size:12px;color:var(--accent);margin-top:2px}
+.lead-meta{font-size:10px;color:var(--gray5);margin-top:2px;line-height:1.5;font-family:'DM Mono',monospace}
+.lead-btns{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.btn-wa-lead{background:transparent;color:var(--gray6);border:1px solid var(--border);padding:7px 12px;font-size:10px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:all .15s;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.btn-wa-lead:hover{border-color:var(--accent);color:var(--accent)}
+.btn-del{background:transparent;color:var(--gray5);border:1px solid var(--border);padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Barlow Condensed',sans-serif;transition:all .15s}
+.btn-del:hover{border-color:#e74c3c;color:#e74c3c}
+.lead-car-badge{display:inline-block;background:var(--gray1);color:var(--gray6);font-size:9px;font-weight:700;padding:3px 9px;margin-top:6px;font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.lead-msg{font-size:12px;color:var(--gray5);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.empty-state{border:1px dashed var(--gray3);padding:32px;text-align:center;color:var(--gray5);font-size:12px;font-family:'DM Mono',monospace}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-car-item{background:var(--black);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-car-name{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--white);letter-spacing:.5px}
+.admin-car-meta{font-size:10px;color:var(--gray5);margin-top:2px;font-family:'DM Mono',monospace}
+.count-badge{background:var(--gray1);color:var(--gray6);font-size:9px;font-weight:700;padding:2px 7px;margin-left:6px;font-family:'DM Mono',monospace;border:1px solid var(--border)}
+.admin-pin-box{max-width:320px;margin:24px auto 0}
+
+@keyframes cardIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.hero-right{display:none}.map-layout{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  header{padding:0 20px}nav{display:none}.menu-toggle{display:flex}
+  .hero-left{padding:48px 20px}.hero h1{font-size:72px}
+  .section-wrap{padding:56px 20px}.cta-box{padding:56px 24px}footer{padding:48px 20px 24px}
+  .footer-grid{grid-template-columns:1fr 1fr}.admin-form-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body id="top">
+
+<div id="loader">
+  <div class="loader-logo">AUTO<em>KZ</em></div>
+  <div class="loader-sub">Жүктелуде</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<div class="toast" id="toast"><span id="toast-icon">✓</span> <span id="toast-msg">Сәтті!</span></div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-bg" id="drawerBg"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px">AUTO<em style="color:var(--accent);font-style:normal">KZ</em></span>
+      <button class="modal-close" id="drawerClose">✕</button>
+    </div>
+    <a href="#cars">Каталог</a>
+    <a href="#features">Артықшылықтар</a>
+    <a href="#address">Мекенжай</a>
+    <a href="#reviews">Пікірлер</a>
+    <a href="#contact">Байланыс</a>
+    <button class="drawer-link" onclick="openAdmin()">Админ панель</button>
+    <a href="https://wa.me/77073338497" target="_blank">WhatsApp</a>
+    <div style="margin-top:12px;display:flex">
+      <button class="lang-btn active" id="mobLangKk" onclick="setLang('kk',this,'mobLangRu','mobLangEn')">KZ</button>
+      <button class="lang-btn" id="mobLangRu" onclick="setLang('ru',this,'mobLangKk','mobLangEn')">RU</button>
+      <button class="lang-btn" id="mobLangEn" onclick="setLang('en',this,'mobLangKk','mobLangRu')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- WA FLOAT -->
+<div class="wa-float">
+  <div class="wa-tip" id="waTip">WhatsApp-та жазу</div>
+  <a href="https://wa.me/77073338497" target="_blank" class="wa-circle" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="black"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 2a10 10 0 00-8.485 15.26L2 22l4.88-1.49A10 10 0 1012 2z"/></svg>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="logo">AUTO<em>KZ</em></a>
+    <div class="logo-sep"></div>
+    <nav>
+      <a href="#cars" data-i18n="nav_catalog">Каталог</a>
+      <a href="#features" data-i18n="nav_why">Неліктен біз?</a>
+      <a href="#address" data-i18n="nav_address">Мекенжай</a>
+      <a href="#reviews" data-i18n="nav_reviews">Пікірлер</a>
+      <a href="#contact" data-i18n="nav_contact">Байланыс</a>
+    </nav>
+    <div class="nav-right">
+      <a href="tel:+77073338497" class="phone-link">+7 707 333 84 97</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="hLangKk" onclick="setLang('kk',this,'hLangRu','hLangEn')">KZ</button>
+        <button class="lang-btn" id="hLangRu" onclick="setLang('ru',this,'hLangKk','hLangEn')">RU</button>
+        <button class="lang-btn" id="hLangEn" onclick="setLang('en',this,'hLangKk','hLangRu')">EN</button>
+      </div>
+      <button class="btn-ghost" id="authHeaderBtn" onclick="openAuth()" data-i18n="btn_login">Кіру</button>
+      <button class="btn-ghost" onclick="openAdmin()">⚙</button>
+      <a href="https://wa.me/77073338497" target="_blank" class="btn-wa-header">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 2a10 10 0 00-8.485 15.26L2 22l4.88-1.49A10 10 0 1012 2z"/></svg>
+        WhatsApp
+      </a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="live-dot"></span><span data-i18n="hero_badge">2 400+ автокөлік қазір бар</span></div>
+    <h1>
+      <span class="t1" data-i18n="hero_t1">Арманыңдағы</span>
+      <span class="t2" data-i18n="hero_t2">АВТОКӨЛІК</span>
+      <span class="t3">AutoKZ</span>
+    </h1>
+    <p class="hero-desc" data-i18n="hero_desc">Қазақстанның №1 онлайн авто маркеті. Тексерілген автокөліктер, кредит мүмкіндігі және бүкіл Қазақстан бойынша жеткізу.</p>
+    <div class="hero-btns">
+      <a href="#cars" class="btn-primary" data-i18n="hero_btn1">Каталогты қарау →</a>
+      <button class="btn-secondary" onclick="openOrder('Жалпы кеңес')" data-i18n="hero_btn2">Кеңес алу</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n" data-count="2400">0</div><div class="stat-l" data-i18n="stat_cars">Автокөлік</div></div>
+      <div class="stat"><div class="stat-n" data-count="12000">0</div><div class="stat-l" data-i18n="stat_sold">Сатылды</div></div>
+      <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l" data-i18n="stat_rating">Рейтинг</div></div>
+      <div class="stat"><div class="stat-n">8</div><div class="stat-l" data-i18n="stat_years">Жыл</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-num">01</div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1600&q=80" alt=""/>
+    <div class="hero-img-overlay"></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span data-i18n="scroll_down">Төмен</span></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CARS -->
+<div class="section-wrap" id="cars">
+  <div class="section-hd">
+    <div>
+      <div class="section-label" data-i18n="catalog_label">Каталог</div>
+      <div class="section-title" data-i18n="catalog_title">Автокөліктер <span>Каталогы</span></div>
+      <div class="section-sub" data-i18n="catalog_sub">Барлық машиналар тексерілген және кепілдік берілген</div>
+    </div>
+    <a href="#cars" class="see-all" data-i18n="see_all">Барлығы →</a>
+  </div>
+  <div class="filter-bar">
+    <button class="ftab active" onclick="setFilter('all',this)" data-i18n="filter_all">Барлығы</button>
+    <button class="ftab" onclick="setFilter('new',this)" data-i18n="filter_new">Жаңа</button>
+    <button class="ftab" onclick="setFilter('used',this)" data-i18n="filter_used">Қолданылған</button>
+    <button class="ftab" onclick="setFilter('credit',this)" data-i18n="filter_credit">Кредит</button>
+    <button class="ftab" onclick="setFilter('suv',this)" data-i18n="filter_suv">Кроссовер</button>
+    <button class="ftab" onclick="setFilter('sedan',this)" data-i18n="filter_sedan">Седан</button>
+  </div>
+  <div class="cars-grid" id="carsGrid"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<div class="section-wrap" id="features">
+  <div class="section-hd">
+    <div>
+      <div class="section-label" data-i18n="feat_label">Артықшылықтар</div>
+      <div class="section-title" data-i18n="feat_title">Неліктен <span>AutoKZ?</span></div>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">01</div><div class="feat-title" data-i18n="f1_title">Тексерілген сапа</div><div class="feat-desc" data-i18n="f1_desc">Әрбір автокөлік 150+ параметр бойынша тексеріледі. Толық тарих, ашық ақпарат.</div><div class="feat-stat">150+</div></div>
+    <div class="feat-card"><div class="feat-icon">02</div><div class="feat-title" data-i18n="f2_title">Кредит</div><div class="feat-desc" data-i18n="f2_desc">Банк шешімімен менеджер сүйемелдейді. Нақты шарттар банкке байланысты.</div><div class="feat-stat">0%*</div></div>
+    <div class="feat-card"><div class="feat-icon">03</div><div class="feat-title" data-i18n="f3_title">Trade-in</div><div class="feat-desc" data-i18n="f3_desc">Ескі көлігіңізді бағалап, жаңаға ауыстыру процесін жеңілдетеміз.</div><div class="feat-stat">+15%</div></div>
+    <div class="feat-card"><div class="feat-icon">04</div><div class="feat-title" data-i18n="f4_title">Жеткізу</div><div class="feat-desc" data-i18n="f4_desc">Қала ішінде және аймақтарға жеткізу мүмкіндігі (шартпен).</div><div class="feat-stat">1–3 күн</div></div>
+    <div class="feat-card"><div class="feat-icon">05</div><div class="feat-title" data-i18n="f5_title">Кепілдік</div><div class="feat-desc" data-i18n="f5_desc">Көлік түріне байланысты кепілдік пакеттер ұсынылады.</div><div class="feat-stat">1 жыл</div></div>
+    <div class="feat-card"><div class="feat-icon">06</div><div class="feat-title" data-i18n="f6_title">Қолдау 24/7</div><div class="feat-desc" data-i18n="f6_desc">WhatsApp және телефон арқылы жылдам жауап береміз.</div><div class="feat-stat">24/7</div></div>
+  </div>
+  <div style="margin-top:16px"><span class="lang-note" data-i18n="feat_note">* Маркетингтік мәтін демо үшін. Нақты шарттарды менеджерден растаңыз.</span></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ADDRESS / MAP -->
+<div class="section-wrap" id="address">
+  <div class="section-hd">
+    <div>
+      <div class="section-label" data-i18n="map_label">Байланыс</div>
+      <div class="section-title" data-i18n="map_title">Мекен<span>жайымыз</span></div>
+    </div>
+  </div>
+  <div class="map-layout">
+    <div class="map-info">
+      <h2 data-i18n="map_h2">Бізді <span>табыңыз</span></h2>
+      <div class="info-row"><div class="info-icon">📍</div><div class="info-text"><strong data-i18n="map_addr_title">Мекенжай</strong><span data-i18n="map_addr">Алматы қ., Абай даңғылы 150<br>«Алматы Плаза» БО, 2-қабат</span></div></div>
+      <div class="info-row"><div class="info-icon">🕐</div><div class="info-text"><strong data-i18n="map_hours_title">Жұмыс уақыты</strong><span data-i18n="map_hours">Дүйсенбі – Жексенбі<br>09:00 – 21:00</span></div></div>
+      <div class="info-row"><div class="info-icon">📞</div><div class="info-text"><strong data-i18n="map_phone_title">Телефон</strong><span><a href="tel:+77073338497">+7 707 333 84 97</a></span></div></div>
+      <div class="info-row"><div class="info-icon">✉</div><div class="info-text"><strong>Email</strong><span><a href="mailto:info@autokz.kz">info@autokz.kz</a></span></div></div>
+      <div class="wa-cta">
+        <p data-i18n="wa_tip">Тез жауап алу үшін WhatsApp-қа жазыңыз — жылдам жауап береміз!</p>
+        <a href="https://wa.me/77073338497" target="_blank" class="btn-wa-big">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 2a10 10 0 00-8.485 15.26L2 22l4.88-1.49A10 10 0 1012 2z"/></svg>
+          <span data-i18n="wa_btn">WhatsApp-та жазу</span>
+        </a>
+      </div>
+    </div>
+    <div class="map-embed-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2907.2034864636736!2d76.94149531547836!3d43.23863467913811!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38836f68fcbc6ebf%3A0xa4e30ccb3e96a582!2z0JDQsdCw0LkgMTUwLCDQkNC70LzQsNGC0YssINCQ0LvQvNCw0YLRiyDQvtCx0LvQsNGB0YLRjA!5e0!3m2!1sru!2skz!4v1690000000000!5m2!1sru!2skz" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;min-height:420px;border:0"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<div class="section-wrap" id="reviews">
+  <div class="section-hd">
+    <div>
+      <div class="section-label" data-i18n="rev_label">Пікірлер</div>
+      <div class="section-title" data-i18n="rev_title">Тұтынушы <span>Пікірлері</span></div>
+      <div class="section-sub" id="reviewCount">1 200+ пікір · 4.9★ орташа баға</div>
+    </div>
+  </div>
+  <div class="reviews-rail" id="reviewsRail"></div>
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px">
+    <button class="add-rev-btn" onclick="handleAddReview()" data-i18n="add_review">+ Пікір қалдыру</button>
+    <div id="revLoginHint" style="font-size:12px;color:var(--gray5);font-family:'DM Mono',monospace">
+      <span data-i18n="rev_login_hint">Пікір қалдыру үшін</span> <span style="color:var(--accent);cursor:pointer;font-weight:700" onclick="openAuth()" data-i18n="rev_login_link">тіркелу</span> <span data-i18n="rev_login_hint2">қажет</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="section-wrap" id="contact">
+  <div class="cta-box">
+    <div class="cta-title" data-i18n="cta_title">Армандағы <span>көлігіңізді</span> табыңыз</div>
+    <p class="cta-desc" data-i18n="cta_desc">Тегін кеңес алыңыз. Менеджерлеріміз WhatsApp, телефон немесе салонда сізге көмектеседі.</p>
+    <div class="cta-actions">
+      <button class="btn-wa-big" onclick="openOrder('Жалпы кеңес')" data-i18n="cta_btn1">Сұраныс жіберу</button>
+      <a href="#cars" class="btn-secondary" data-i18n="cta_btn2">Каталогқа өту →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">AUTO<em>KZ</em></div>
+        <p class="footer-desc" data-i18n="footer_desc">Қазақстандағы онлайн авто маркет. Тексерілген автокөліктер, кредит мүмкіндігі, жылдам жеткізу.</p>
+        <div class="socials">
+          <a href="https://facebook.com/autokz" target="_blank" class="soc">fb</a>
+          <a href="https://instagram.com/autokz" target="_blank" class="soc">ig</a>
+          <a href="https://t.me/autokz" target="_blank" class="soc">tg</a>
+          <a href="https://wa.me/77073338497" target="_blank" class="soc">wa</a>
+        </div>
+      </div>
+      <div class="fc">
+        <h4 data-i18n="fc_catalog">Каталог</h4>
+        <a href="#cars" data-i18n="fc_new">Жаңа автокөліктер</a>
+        <a href="#cars" data-i18n="fc_used">Қолданылған</a>
+        <a href="#cars" data-i18n="fc_suv">Кроссоверлер</a>
+        <a href="#cars" data-i18n="fc_sedan">Седандар</a>
+      </div>
+      <div class="fc">
+        <h4 data-i18n="fc_services">Қызметтер</h4>
+        <a href="#features" data-i18n="fc_credit">Кредит</a>
+        <a href="#features" data-i18n="fc_tradein">Trade-in</a>
+        <a href="#features" data-i18n="fc_inspect">Техтексеру</a>
+        <a href="#features" data-i18n="fc_delivery">Жеткізу</a>
+      </div>
+      <div class="fc">
+        <h4 data-i18n="fc_contact">Байланыс</h4>
+        <a href="tel:+77073338497">+7 707 333 84 97</a>
+        <a href="https://wa.me/77073338497" target="_blank" style="color:var(--accent)!important">WhatsApp</a>
+        <a href="mailto:info@autokz.kz">info@autokz.kz</a>
+        <a href="#address" data-i18n="fc_addr">Абай д. 150, Алматы</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yearSpan"></span> AutoKZ · <span data-i18n="footer_rights">Барлық құқықтар қорғалған</span></span>
+      <span data-i18n="footer_storage">Деректер осы браузерде сақталады</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOverlay('orderOverlay')">✕</button>
+    <h3 data-i18n="order_title">Тапсырыс беру</h3>
+    <div class="modal-sub" id="orderCarName">Toyota Camry 2023</div>
+    <div class="form-row">
+      <div class="form-group"><label data-i18n="ord_name">Аты-жөніңіз</label><input id="ordName" type="text" placeholder="Алмас"></div>
+      <div class="form-group"><label data-i18n="ord_phone">Телефон</label><input id="ordPhone" type="tel" placeholder="+7 (___) ___-__-__"></div>
+    </div>
+    <div class="form-group"><label data-i18n="ord_channel">Байланыс түрі</label>
+      <select id="ordChannel">
+        <option data-i18n="ch_wa">WhatsApp арқылы</option>
+        <option data-i18n="ch_call">Телефон қоңырауы</option>
+        <option data-i18n="ch_email">Email арқылы</option>
+      </select>
+    </div>
+    <div class="form-group"><label data-i18n="ord_msg">Сұрақ немесе ескертпе</label><textarea id="ordMsg" placeholder="..."></textarea></div>
+    <button class="btn-submit" onclick="submitOrder()" data-i18n="btn_send">Жіберу →</button>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay">
+  <div class="modal" style="max-width:460px">
+    <button class="modal-close" onclick="closeOverlay('authOverlay')">✕</button>
+    <h3 id="authTitle" data-i18n="reg_title">Тіркелу</h3>
+    <div class="modal-sub" data-i18n="auth_sub">AutoKZ аккаунты арқылы пікір қалдыра аласыз</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabReg" onclick="switchAuthTab('reg')" data-i18n="tab_reg">Тіркелу</button>
+      <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')" data-i18n="tab_login">Кіру</button>
+    </div>
+    <div id="regForm">
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="reg_name">Аты-жөні</label><input id="regName" type="text" placeholder="Алмас Сейіт"></div>
+        <div class="form-group"><label data-i18n="reg_phone">Телефон</label><input id="regPhone" type="tel" placeholder="+7..."></div>
+      </div>
+      <div class="form-group"><label>Email</label><input id="regEmail" type="email" placeholder="email@example.com"></div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="reg_pass">Құпия сөз</label><input id="regPass" type="password" placeholder="6+"></div>
+        <div class="form-group"><label data-i18n="reg_pass2">Қайталаңыз</label><input id="regPass2" type="password" placeholder="..."></div>
+      </div>
+      <button class="btn-submit" onclick="doRegister()" data-i18n="tab_reg">Тіркелу</button>
+    </div>
+    <div id="loginForm" style="display:none">
+      <div class="form-group"><label data-i18n="login_id">Email немесе телефон</label><input id="loginId" type="text" placeholder="email@example.com"></div>
+      <div class="form-group"><label data-i18n="reg_pass">Құпия сөз</label><input id="loginPass" type="password" placeholder="..."></div>
+      <button class="btn-submit" onclick="doLogin()" data-i18n="tab_login">Кіру</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="overlay" id="reviewOverlay">
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" onclick="closeOverlay('reviewOverlay')">✕</button>
+    <h3 data-i18n="rev_modal_title">Пікір қалдыру</h3>
+    <div class="modal-sub" data-i18n="rev_modal_sub">Тәжірибеңізбен бөлісіңіз</div>
+    <div class="form-group">
+      <label data-i18n="rev_stars">Баға</label>
+      <div class="star-row">
+        <button class="star-btn" onclick="setStar(1)">★</button>
+        <button class="star-btn" onclick="setStar(2)">★</button>
+        <button class="star-btn" onclick="setStar(3)">★</button>
+        <button class="star-btn" onclick="setStar(4)">★</button>
+        <button class="star-btn" onclick="setStar(5)">★</button>
+      </div>
+      <div id="starLabel" style="font-size:10px;color:var(--gray5);margin-top:4px;font-family:'DM Mono',monospace" data-i18n="star_hint">Жұлдыз таңдаңыз</div>
+    </div>
+    <div class="form-group"><label data-i18n="rev_car">Сатып алған көлік</label><input id="revCar" type="text" placeholder="Toyota Camry 2023"></div>
+    <div class="form-group"><label data-i18n="rev_text">Пікіріңіз</label><textarea id="revText" placeholder="AutoKZ туралы пікіріңізді жазыңыз..." style="min-height:100px"></textarea></div>
+    <button class="btn-submit" onclick="submitReview()" data-i18n="btn_send">Жіберу →</button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="overlay admin-overlay" id="adminOverlay">
+  <div class="modal" style="max-width:960px">
+    <button class="modal-close" onclick="closeOverlay('adminOverlay')">✕</button>
+    <h3>Админ панель</h3>
+    <div class="modal-sub">PIN: 2026 · Деректер осы браузерде сақталады</div>
+    <div id="adminLoginBox" class="admin-pin-box">
+      <div class="form-group"><label>PIN КОД</label><input id="adminPin" type="password" placeholder="••••" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+      <button class="btn-submit" onclick="doAdminLogin()">Кіру →</button>
+    </div>
+    <div id="adminPanel" style="display:none">
+      <div class="admin-tabs">
+        <button class="atab active" id="aTabLeads" onclick="showATab('leads')">Клиенттер <span class="count-badge" id="leadsCount">0</span></button>
+        <button class="atab" id="aTabCars" onclick="showATab('cars')">Машиналар <span class="count-badge" id="carsCount">0</span></button>
+        <button class="atab danger" onclick="doAdminLogout()">Шығу</button>
+      </div>
+      <div id="aLeadsPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div style="font-size:11px;color:var(--gray5);font-family:'DM Mono',monospace">Клиенттің телефонына WhatsApp арқылы жазу үшін батырманы басыңыз</div>
+          <button class="btn-del" onclick="clearAllLeads()" style="padding:7px 14px;font-size:10px">Барлығын өшіру</button>
+        </div>
+        <div class="leads-list" id="leadsList"></div>
+      </div>
+      <div id="aCarsPanel" style="display:none">
+        <div style="background:var(--black);border:1px solid var(--border);padding:24px;margin-bottom:20px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--white);margin-bottom:16px;letter-spacing:.5px">Жаңа машина қосу</div>
+          <div class="admin-form-grid">
+            <div class="form-group"><label>Машина атауы</label><input id="cName" type="text" placeholder="Toyota Camry"></div>
+            <div class="form-group"><label>Жылы</label><input id="cYear" type="number" placeholder="2024"></div>
+            <div class="form-group"><label>Бағасы (₸)</label><input id="cPrice" type="number" placeholder="18900000"></div>
+            <div class="form-group"><label>Кузов</label><select id="cType"><option value="sedan">Седан</option><option value="suv">Кроссовер</option><option value="hatch">Хэтчбек</option><option value="minivan">Минивэн</option></select></div>
+            <div class="form-group"><label>Күйі</label><select id="cCond"><option value="new">Жаңа</option><option value="used">Қолданылған</option></select></div>
+            <div class="form-group"><label>Кредит</label><select id="cCredit"><option value="true">Бар</option><option value="false">Жоқ</option></select></div>
+            <div class="form-group"><label>Қорап</label><input id="cTrans" type="text" placeholder="Автомат"></div>
+            <div class="form-group"><label>Қозғалтқыш</label><input id="cEng" type="text" placeholder="2.5L Бензин"></div>
+            <div class="form-group"><label>Жүрісі</label><input id="cMile" type="text" placeholder="0 км"></div>
+            <div class="form-group"><label>Сурет URL</label><input id="cImg" type="url" placeholder="https://..."></div>
+          </div>
+          <button class="btn-submit" style="margin-top:10px" onclick="addCar()">+ Машина қосу</button>
+        </div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--white);margin-bottom:12px;letter-spacing:.5px">Каталогтағы машиналар</div>
+        <div class="admin-cars-list" id="adminCarsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const I18N={
+  kk:{nav_catalog:'Каталог',nav_why:'Неліктен біз?',nav_address:'Мекенжай',nav_reviews:'Пікірлер',nav_contact:'Байланыс',btn_login:'Кіру',hero_badge:'2 400+ автокөлік қазір бар',hero_t1:'Арманыңдағы',hero_t2:'АВТОКӨЛІК',hero_desc:'Қазақстанның №1 онлайн авто маркеті. Тексерілген автокөліктер, кредит мүмкіндігі және бүкіл Қазақстан бойынша жеткізу.',hero_btn1:'Каталогты қарау →',hero_btn2:'Кеңес алу',stat_cars:'Автокөлік',stat_sold:'Сатылды',stat_rating:'Рейтинг',stat_years:'Жыл',scroll_down:'Төмен',catalog_label:'Каталог',catalog_title:'Автокөліктер <span>Каталогы</span>',catalog_sub:'Барлық машиналар тексерілген және кепілдік берілген',see_all:'Барлығы →',filter_all:'Барлығы',filter_new:'Жаңа',filter_used:'Қолданылған',filter_credit:'Кредит',filter_suv:'Кроссовер',filter_sedan:'Седан',feat_label:'Артықшылықтар',feat_title:'Неліктен <span>AutoKZ?</span>',f1_title:'Тексерілген сапа',f1_desc:'Әрбір автокөлік 150+ параметр бойынша тексеріледі. Толық тарих, ашық ақпарат.',f2_title:'Кредит',f2_desc:'Банк шешімімен менеджер сүйемелдейді. Нақты шарттар банкке байланысты.',f3_title:'Trade-in',f3_desc:'Ескі көлігіңізді бағалап, жаңаға ауыстыру процесін жеңілдетеміз.',f4_title:'Жеткізу',f4_desc:'Қала ішінде және аймақтарға жеткізу мүмкіндігі (шартпен).',f5_title:'Кепілдік',f5_desc:'Көлік түріне байланысты кепілдік пакеттер ұсынылады.',f6_title:'Қолдау 24/7',f6_desc:'WhatsApp және телефон арқылы жылдам жауап береміз.',feat_note:'* Маркетингтік мәтін демо үшін. Нақты шарттарды менеджерден растаңыз.',map_label:'Байланыс',map_title:'Мекен<span>жайымыз</span>',map_h2:'Бізді <span>табыңыз</span>',map_addr_title:'Мекенжай',map_addr:'Алматы қ., Абай даңғылы 150<br>«Алматы Плаза» БО, 2-қабат',map_hours_title:'Жұмыс уақыты',map_hours:'Дүйсенбі – Жексенбі<br>09:00 – 21:00',map_phone_title:'Телефон',wa_tip:'Тез жауап алу үшін WhatsApp-қа жазыңыз — жылдам жауап береміз!',wa_btn:'WhatsApp-та жазу',rev_label:'Пікірлер',rev_title:'Тұтынушы <span>Пікірлері</span>',add_review:'+ Пікір қалдыру',rev_login_hint:'Пікір қалдыру үшін',rev_login_link:'тіркелу',rev_login_hint2:'қажет',cta_title:'Армандағы <span>көлігіңізді</span> табыңыз',cta_desc:'Тегін кеңес алыңыз. Менеджерлеріміз WhatsApp, телефон немесе салонда сізге көмектеседі.',cta_btn1:'Сұраныс жіберу',cta_btn2:'Каталогқа өту →',footer_desc:'Қазақстандағы онлайн авто маркет. Тексерілген автокөліктер, кредит мүмкіндігі, жылдам жеткізу.',fc_catalog:'Каталог',fc_new:'Жаңа автокөліктер',fc_used:'Қолданылған',fc_suv:'Кроссоверлер',fc_sedan:'Седандар',fc_services:'Қызметтер',fc_credit:'Кредит',fc_tradein:'Trade-in',fc_inspect:'Техтексеру',fc_delivery:'Жеткізу',fc_contact:'Байланыс',fc_addr:'Абай д. 150, Алматы',footer_rights:'Барлық құқықтар қорғалған',footer_storage:'Деректер осы браузерде сақталады',order_title:'Тапсырыс беру',ord_name:'Аты-жөніңіз',ord_phone:'Телефон',ord_channel:'Байланыс түрі',ch_wa:'WhatsApp арқылы',ch_call:'Телефон қоңырауы',ch_email:'Email арқылы',ord_msg:'Сұрақ немесе ескертпе',btn_send:'Жіберу →',reg_title:'Тіркелу',auth_sub:'AutoKZ аккаунты арқылы пікір қалдыра аласыз',tab_reg:'Тіркелу',tab_login:'Кіру',reg_name:'Аты-жөні',reg_phone:'Телефон',reg_pass:'Құпия сөз',reg_pass2:'Қайталаңыз',login_id:'Email немесе телефон',rev_modal_title:'Пікір қалдыру',rev_modal_sub:'Тәжірибеңізбен бөлісіңіз',rev_stars:'Баға',star_hint:'Жұлдыз таңдаңыз',rev_car:'Сатып алған көлік',rev_text:'Пікіріңіз',badge_new:'Жаңа',badge_hot:'Хит',badge_credit:'Кредит',badge_used:'Қолданылған',badge_new2:'Жаңа',btn_order:'Тапсырыс',toast_fav_add:'Таңдаулыларға қосылды',toast_fav_rm:'Таңдаулылардан алынды',toast_order:'Тапсырыс қабылданды! Жақында хабарласамыз.',toast_reg:'Тіркелу сәтті!',toast_login:'Қош келдіңіз, ',toast_logout:'Сіз шықтыңыз',toast_rev:'Пікіріңіз жарияланды!',confirm_logout:'Шығу керек пе?',confirm_del_lead:'Сұраныстарды өшіру керек пе?',confirm_del_car:'Машинаны өшіру керек пе?',confirm_del_all_leads:'Барлық сұраныстарды өшіру керек пе?',err_phone:'Телефонды толтырыңыз',err_name:'Атыңызды енгізіңіз',err_contact:'Email немесе телефон қажет',err_pass_len:'Кемінде 6 таңба',err_pass_match:'Құпия сөздер сәйкес емес',err_fields:'Барлық өрісті толтырыңыз',err_star:'Жұлдыз таңдаңыз',err_text:'Пікіріңізді жазыңыз',err_car_fields:'Атауы, жылы және бағасы міндетті',err_pin:'PIN қате',toast_car_add:'Машина каталогқа қосылды!',toast_car_del:'Машина өшірілді',toast_lead_del:'Сұраныс өшірілді',toast_all_lead_del:'Барлық сұраныстар өшірілді',toast_admin:'Админ панель ашылды',wa_float_tip:'WhatsApp-та жазу',car_city:'Алматы',no_cars:'Автокөлік табылмады',rev_count_fmt:'+ пікір · 4.9★ орташа баға',your_rev:'Сіздің пікіріңіз'},
+  ru:{nav_catalog:'Каталог',nav_why:'Почему мы?',nav_address:'Адрес',nav_reviews:'Отзывы',nav_contact:'Контакты',btn_login:'Войти',hero_badge:'2 400+ авто в наличии',hero_t1:'Авто вашей',hero_t2:'МЕЧТЫ',hero_desc:'Казахстанский онлайн авторынок №1. Проверенные автомобили, кредит и доставка по всему Казахстану.',hero_btn1:'Смотреть каталог →',hero_btn2:'Получить консультацию',stat_cars:'Авто',stat_sold:'Продано',stat_rating:'Рейтинг',stat_years:'Лет',scroll_down:'Вниз',catalog_label:'Каталог',catalog_title:'Каталог <span>Автомобилей</span>',catalog_sub:'Все автомобили проверены и имеют гарантию',see_all:'Все →',filter_all:'Все',filter_new:'Новые',filter_used:'Б/у',filter_credit:'В кредит',filter_suv:'Кроссоверы',filter_sedan:'Седаны',feat_label:'Преимущества',feat_title:'Почему <span>AutoKZ?</span>',f1_title:'Проверенное качество',f1_desc:'Каждый авто проверяется по 150+ параметрам. Полная история, прозрачная информация.',f2_title:'Кредит',f2_desc:'Менеджер сопровождает при оформлении банковского решения. Условия зависят от банка.',f3_title:'Trade-in',f3_desc:'Оценим ваш старый авто и упростим процесс обмена на новый.',f4_title:'Доставка',f4_desc:'Доставка по городу и в регионы (по договорённости).',f5_title:'Гарантия',f5_desc:'Гарантийные пакеты в зависимости от вида автомобиля.',f6_title:'Поддержка 24/7',f6_desc:'Быстро отвечаем в WhatsApp и по телефону.',feat_note:'* Маркетинговый текст для демо. Уточняйте реальные условия у менеджера.',map_label:'Контакты',map_title:'Наш <span>адрес</span>',map_h2:'Найдите <span>нас</span>',map_addr_title:'Адрес',map_addr:'г. Алматы, пр. Абая 150<br>ТЦ «Алматы Плаза», 2 этаж',map_hours_title:'Часы работы',map_hours:'Понедельник – Воскресенье<br>09:00 – 21:00',map_phone_title:'Телефон',wa_tip:'Пишите в WhatsApp — ответим быстро!',wa_btn:'Написать в WhatsApp',rev_label:'Отзывы',rev_title:'Отзывы <span>клиентов</span>',add_review:'+ Оставить отзыв',rev_login_hint:'Чтобы оставить отзыв,',rev_login_link:'зарегистрируйтесь',rev_login_hint2:'',cta_title:'Найдите <span>авто мечты</span>',cta_desc:'Получите бесплатную консультацию. Наши менеджеры помогут вам в WhatsApp, по телефону или в салоне.',cta_btn1:'Отправить заявку',cta_btn2:'Перейти в каталог →',footer_desc:'Онлайн авторынок Казахстана. Проверенные авто, кредит, быстрая доставка.',fc_catalog:'Каталог',fc_new:'Новые авто',fc_used:'Б/у',fc_suv:'Кроссоверы',fc_sedan:'Седаны',fc_services:'Услуги',fc_credit:'Кредит',fc_tradein:'Trade-in',fc_inspect:'Техосмотр',fc_delivery:'Доставка',fc_contact:'Контакты',fc_addr:'пр. Абая 150, Алматы',footer_rights:'Все права защищены',footer_storage:'Данные хранятся в браузере',order_title:'Оформить заявку',ord_name:'Ваше имя',ord_phone:'Телефон',ord_channel:'Способ связи',ch_wa:'Через WhatsApp',ch_call:'Телефонный звонок',ch_email:'По email',ord_msg:'Вопрос или комментарий',btn_send:'Отправить →',reg_title:'Регистрация',auth_sub:'С аккаунтом AutoKZ вы можете оставлять отзывы',tab_reg:'Регистрация',tab_login:'Войти',reg_name:'Имя и фамилия',reg_phone:'Телефон',reg_pass:'Пароль',reg_pass2:'Повторите',login_id:'Email или телефон',rev_modal_title:'Оставить отзыв',rev_modal_sub:'Поделитесь своим опытом',rev_stars:'Оценка',star_hint:'Выберите звёзды',rev_car:'Купленный авто',rev_text:'Ваш отзыв',badge_new:'Новый',badge_hot:'Хит',badge_credit:'Кредит',badge_used:'Б/у',badge_new2:'Новый',btn_order:'Заказать',toast_fav_add:'Добавлено в избранное',toast_fav_rm:'Удалено из избранного',toast_order:'Заявка принята! Скоро свяжемся.',toast_reg:'Регистрация успешна!',toast_login:'Добро пожаловать, ',toast_logout:'Вы вышли',toast_rev:'Отзыв опубликован!',confirm_logout:'Выйти?',confirm_del_lead:'Удалить заявку?',confirm_del_car:'Удалить авто?',confirm_del_all_leads:'Удалить все заявки?',err_phone:'Введите телефон',err_name:'Введите имя',err_contact:'Нужен email или телефон',err_pass_len:'Минимум 6 символов',err_pass_match:'Пароли не совпадают',err_fields:'Заполните все поля',err_star:'Выберите звёзды',err_text:'Напишите отзыв',err_car_fields:'Название, год и цена обязательны',err_pin:'Неверный PIN',toast_car_add:'Авто добавлено в каталог!',toast_car_del:'Авто удалено',toast_lead_del:'Заявка удалена',toast_all_lead_del:'Все заявки удалены',toast_admin:'Панель администратора открыта',wa_float_tip:'Написать в WhatsApp',car_city:'Алматы',no_cars:'Авто не найдено',rev_count_fmt:'+ отзывов · 4.9★ средняя оценка',your_rev:'Ваш отзыв'},
+  en:{nav_catalog:'Catalog',nav_why:'Why us?',nav_address:'Location',nav_reviews:'Reviews',nav_contact:'Contact',btn_login:'Sign in',hero_badge:'2,400+ cars available',hero_t1:'Find Your Dream',hero_t2:'CAR',hero_desc:"Kazakhstan's #1 online auto marketplace. Verified vehicles, financing options and delivery across Kazakhstan.",hero_btn1:'Browse Catalog →',hero_btn2:'Get Advice',stat_cars:'Cars',stat_sold:'Sold',stat_rating:'Rating',stat_years:'Years',scroll_down:'Scroll',catalog_label:'Catalog',catalog_title:'Car <span>Catalog</span>',catalog_sub:'All cars inspected and certified',see_all:'View all →',filter_all:'All',filter_new:'New',filter_used:'Used',filter_credit:'Credit',filter_suv:'SUV',filter_sedan:'Sedan',feat_label:'Advantages',feat_title:'Why <span>AutoKZ?</span>',f1_title:'Certified Quality',f1_desc:'Every car is checked against 150+ parameters. Full history, transparent info.',f2_title:'Financing',f2_desc:'Manager guides you through bank approval. Actual terms depend on the bank.',f3_title:'Trade-in',f3_desc:'We appraise your old car and simplify the trade-in process.',f4_title:'Delivery',f4_desc:'City and regional delivery available (on agreement).',f5_title:'Warranty',f5_desc:'Warranty packages available depending on vehicle type.',f6_title:'24/7 Support',f6_desc:'Fast replies via WhatsApp and phone.',feat_note:'* Marketing text for demo purposes. Confirm actual terms with manager.',map_label:'Contact',map_title:'Our <span>Location</span>',map_h2:'Find <span>Us</span>',map_addr_title:'Address',map_addr:'Almaty, Abay Ave 150<br>Almaty Plaza, 2nd floor',map_hours_title:'Working hours',map_hours:'Monday – Sunday<br>09:00 – 21:00',map_phone_title:'Phone',wa_tip:'Message us on WhatsApp for a quick response!',wa_btn:'Write on WhatsApp',rev_label:'Reviews',rev_title:'Customer <span>Reviews</span>',add_review:'+ Leave Review',rev_login_hint:'To leave a review,',rev_login_link:'sign up',rev_login_hint2:'',cta_title:'Find Your <span>Dream Car</span>',cta_desc:'Get a free consultation. Our managers will help you via WhatsApp, phone or in-showroom.',cta_btn1:'Send Request',cta_btn2:'Go to Catalog →',footer_desc:'Kazakhstan online auto marketplace. Verified cars, financing, fast delivery.',fc_catalog:'Catalog',fc_new:'New Cars',fc_used:'Used',fc_suv:'SUVs',fc_sedan:'Sedans',fc_services:'Services',fc_credit:'Financing',fc_tradein:'Trade-in',fc_inspect:'Inspection',fc_delivery:'Delivery',fc_contact:'Contact',fc_addr:'Abay Ave 150, Almaty',footer_rights:'All rights reserved',footer_storage:'Data stored in browser',order_title:'Place Order',ord_name:'Your Name',ord_phone:'Phone',ord_channel:'Contact method',ch_wa:'Via WhatsApp',ch_call:'Phone call',ch_email:'Via email',ord_msg:'Question or note',btn_send:'Send →',reg_title:'Sign Up',auth_sub:'With an AutoKZ account you can leave reviews',tab_reg:'Sign Up',tab_login:'Sign In',reg_name:'Full name',reg_phone:'Phone',reg_pass:'Password',reg_pass2:'Repeat',login_id:'Email or phone',rev_modal_title:'Leave Review',rev_modal_sub:'Share your experience',rev_stars:'Rating',star_hint:'Choose stars',rev_car:'Car purchased',rev_text:'Your review',badge_new:'New',badge_hot:'Hot',badge_credit:'Credit',badge_used:'Used',badge_new2:'New',btn_order:'Order',toast_fav_add:'Added to favourites',toast_fav_rm:'Removed from favourites',toast_order:'Request received! We will contact you soon.',toast_reg:'Registration successful!',toast_login:'Welcome, ',toast_logout:'Signed out',toast_rev:'Review published!',confirm_logout:'Sign out?',confirm_del_lead:'Delete request?',confirm_del_car:'Delete car?',confirm_del_all_leads:'Delete all requests?',err_phone:'Enter phone number',err_name:'Enter your name',err_contact:'Email or phone required',err_pass_len:'Minimum 6 characters',err_pass_match:"Passwords don't match",err_fields:'Fill all fields',err_star:'Choose stars',err_text:'Write your review',err_car_fields:'Name, year and price required',err_pin:'Wrong PIN',toast_car_add:'Car added to catalog!',toast_car_del:'Car deleted',toast_lead_del:'Request deleted',toast_all_lead_del:'All requests deleted',toast_admin:'Admin panel opened',wa_float_tip:'Write on WhatsApp',car_city:'Almaty',no_cars:'No cars found',rev_count_fmt:'+ reviews · 4.9★ average',your_rev:'Your review'}
+};
+let lang='kk';
+function t(k){return(I18N[lang]&&I18N[lang][k])||I18N['kk'][k]||k;}
+function applyLang(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const v=t(k);if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=v;else el.innerHTML=v;});
+  document.getElementById('waTip').textContent=t('wa_float_tip');
+  filterCars();renderReviews();updateUserUI();
+}
+function setLang(l,activeBtn,id1,id2){
+  lang=l;
+  ['hLangKk','hLangRu','hLangEn','mobLangKk','mobLangRu','mobLangEn'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('active',el.id.endsWith(l.charAt(0).toUpperCase()+l.slice(1))||el.id.endsWith(l));});
+  applyLang();
+}
+const LS={user:'akz_user',favs:'akz_favs',reviews:'akz_revs',leads:'akz_leads',cars:'akz_cars',admin:'akz_adm'};
+const get=(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch{return fb}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const BASE_CARS=[
+  {id:1,name:"Toyota Camry",year:2023,price:18500000,transmission:"Автомат",engine:"2.5L Бензин",mileage:"15 000 км",type:"sedan",condition:"used",credit:true,badge:"hot",img:"https://tse3.mm.bing.net/th/id/OIP.yhym-S3Rp1nGXKMXWiQ5qgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/2021_Toyota_Camry_%28facelift%2C_petrol%29%2C_front_8.28.21.jpg/1280px-2021_Toyota_Camry_%28facelift%2C_petrol%29%2C_front_8.28.21.jpg"},
+  {id:2,name:"Hyundai Tucson",year:2024,price:16200000,transmission:"Автомат",engine:"2.0L Бензин",mileage:"0 км",type:"suv",condition:"new",credit:true,badge:"new",img:"https://soymotor.com/sites/default/files/2023-11/hyundai-tucson-2024-soymotor_2.jpg",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/2022_Hyundai_Tucson_NX4_FL_2.0_Smartstream_GDi_%28NX4%29_%28facelift%2C_2024%29%2C_front_8.28.24.jpg/1280px-2022_Hyundai_Tucson_NX4_FL_2.0_Smartstream_GDi_%28NX4%29_%28facelift%2C_2024%29%2C_front_8.28.24.jpg"},
+  {id:3,name:"BMW 5 Series",year:2022,price:32000000,transmission:"Автомат",engine:"2.0L Бензин",mileage:"42 000 км",type:"sedan",condition:"used",credit:false,badge:"hot",img:"https://mediapool.bmwgroup.com/cache/P9/202005/P90388586/P90388586-the-new-bmw-5-series-sedan-m-performance-parts-05-2020-2121px.jpg",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/2021_BMW_530i_%28G30_LCI%2C_facelift_2020%29_sedan_%282021-06-11%29_01.jpg/1280px-2021_BMW_530i_%28G30_LCI%2C_facelift_2020%29_sedan_%282021-06-11%29_01.jpg"},
+  {id:4,name:"Kia Sportage",year:2024,price:14800000,transmission:"Автомат",engine:"1.6T Бензин",mileage:"0 км",type:"suv",condition:"new",credit:true,badge:"new",img:"https://th.bing.com/th/id/R.e8d14ac235a3803228b40fff9ef74af4?rik=2AS5WKGA0wX2Sg&riu=http%3a%2f%2fthegioitieudung.net%2fwp-content%2fuploads%2f2025%2f03%2fkia-sportage-2027-1.jpg&ehk=wndNjNY4yEqnaECVRR5fzDhkSxX1DLA2wstNwCrCywA%3d&risl=&pid=ImgRaw&r=0",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/2022_Kia_Sportage_%28NQ5%29_2.0_GT-Line_SUV_%282022-08-11%29_01.jpg/1280px-2022_Kia_Sportage_%28NQ5%29_2.0_GT-Line_SUV_%282022-08-11%29_01.jpg"},
+  {id:5,name:"Lexus RX 350",year:2021,price:28500000,transmission:"Автомат",engine:"3.5L Бензин",mileage:"55 000 км",type:"suv",condition:"used",credit:false,badge:"",img:"https://images.dealer.com/ddc/vehicles/2023/Lexus/RX%20350/SUV/perspective/front-left/2023_24.png",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/2020_Lexus_RX_350_F-Sport_%28facelift%2C_black%29%2C_front_8.6.19.jpg/1280px-2020_Lexus_RX_350_F-Sport_%28facelift%2C_black%29%2C_front_8.6.19.jpg"},
+  {id:6,name:"Mercedes GLE",year:2023,price:45000000,transmission:"Автомат",engine:"2.0T Бензин",mileage:"12 000 км",type:"suv",condition:"used",credit:true,badge:"hot",img:"https://tse2.mm.bing.net/th/id/OIP.5YSezfF9klSnutUfhyNhogHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/2019_Mercedes-Benz_GLE_400d_AMG_Line_4MATIC_Premium_Plus_%28W167%29%2C_front_8.26.19.jpg/1280px-2019_Mercedes-Benz_GLE_400d_AMG_Line_4MATIC_Premium_Plus_%28W167%29%2C_front_8.26.19.jpg"},
+  {id:7,name:"Honda CR-V",year:2023,price:17900000,transmission:"Автомат",engine:"1.5T Бензин",mileage:"8 000 км",type:"suv",condition:"used",credit:true,badge:"",img:"https://tse3.mm.bing.net/th/id/OIP.Dboio0xJuHa28zHYJH8WNwHaEP?rs=1&pid=ImgDetMain&o=7&rm=3",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/2023_Honda_CR-V_EX%2C_front_9.30.22.jpg/1280px-2023_Honda_CR-V_EX%2C_front_9.30.22.jpg"},
+  {id:8,name:"Haval Jolion",year:2024,price:9800000,transmission:"Автомат",engine:"1.5T Бензин",mileage:"0 км",type:"suv",condition:"new",credit:true,badge:"new",img:"https://tse2.mm.bing.net/th/id/OIP.A_0_lJgkO6yX8RuvZqjdDgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",imgFb:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/2021_Haval_Jolion_1.5T_DCT_Elite%2C_front_11.3.21.jpg/1280px-2021_Haval_Jolion_1.5T_DCT_Elite%2C_front_11.3.21.jpg"},
+];
+let CARS=get(LS.cars,JSON.parse(JSON.stringify(BASE_CARS)));
+if(!CARS||!CARS.length){CARS=JSON.parse(JSON.stringify(BASE_CARS));set(LS.cars,CARS);}
+let currentFilter='all',currentUser=null,selectedStar=0;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtPrice(p){p=Number(p);if(p>=1000000)return(p/1000000).toFixed(1).replace('.0','')+'&nbsp;млн';return p.toLocaleString('ru-KZ');}
+function fmtDate(ts){const d=new Date(ts);const m=['қаң','ақп','нау','сәу','мам','мау','шіл','там','қыр','қаз','қар','жел'];return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();}
+function initials(n){return n.trim().split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2);}
+let toastT;
+function showToast(msg,err=false){const el=document.getElementById('toast');document.getElementById('toast-icon').textContent=err?'✕':'✓';document.getElementById('toast-msg').textContent=msg;el.classList.toggle('err',err);el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3200);}
+function openOverlay(id){document.getElementById(id).classList.add('open');}
+function closeOverlay(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
+function renderCars(list){
+  const g=document.getElementById('carsGrid');
+  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:72px;color:var(--gray5);font-size:14px;font-family:'DM Mono',monospace;letter-spacing:2px;background:var(--black)">${t('no_cars')}</div>`;return;}
+  const favs=new Set(get(LS.favs,[]));
+  g.innerHTML=list.map((c,i)=>{
+    const isFav=favs.has(c.id);
+    let badges='';
+    if(c.badge==='new')badges+=`<span class="badge b-new">${t('badge_new')}</span>`;
+    if(c.badge==='hot')badges+=`<span class="badge b-hot">${t('badge_hot')}</span>`;
+    if(c.credit)badges+=`<span class="badge b-credit">${t('badge_credit')}</span>`;
+    const waMsg=encodeURIComponent(c.name+' '+c.year+' авто туралы сұрақ бар');
+    return `<div class="car-card" style="animation:cardIn .4s ${i*60}ms both">
+      <div class="car-thumb">
+        <img src="${esc(c.img)}" alt="${esc(c.name)}" onerror="this.onerror=null;this.src='${esc(c.imgFb||c.img)}'" loading="lazy">
+        <div class="car-badges">${badges}</div>
+        <button class="fav-btn${isFav?' fav-on':''}" onclick="toggleFav(${c.id},this)">${isFav?'♥':'♡'}</button>
+      </div>
+      <div class="car-body">
+        <div class="car-name">${esc(c.name)}</div>
+        <div class="car-year-row"><span>${c.year}</span><span>${esc(c.mileage)}</span><span>${esc(c.transmission)}</span></div>
+        <div class="car-price">${fmtPrice(c.price)}<em>₸</em></div>
+        <div class="car-specs-row"><span class="spec-tag">${esc(c.engine)}</span><span class="spec-tag">${c.condition==='new'?t('badge_new2'):t('badge_used')}</span><span class="spec-tag">${t('car_city')}</span></div>
+        <div class="car-actions">
+          <button class="btn-order" onclick="openOrder('${esc(c.name)} ${c.year}')">${t('btn_order')}</button>
+          <a class="btn-wa-card" href="https://wa.me/77073338497?text=${waMsg}" target="_blank">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 2a10 10 0 00-8.485 15.26L2 22l4.88-1.49A10 10 0 1012 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterCars(){
+  let list=[...CARS];
+  if(currentFilter==='new')list=list.filter(c=>c.condition==='new');
+  else if(currentFilter==='used')list=list.filter(c=>c.condition==='used');
+  else if(currentFilter==='credit')list=list.filter(c=>c.credit);
+  else if(currentFilter==='suv')list=list.filter(c=>c.type==='suv');
+  else if(currentFilter==='sedan')list=list.filter(c=>c.type==='sedan');
+  renderCars(list);
+}
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');filterCars();}
+function toggleFav(id,btn){const favs=new Set(get(LS.favs,[]));if(favs.has(id)){favs.delete(id);btn.textContent='♡';btn.classList.remove('fav-on');showToast(t('toast_fav_rm'));}else{favs.add(id);btn.textContent='♥';btn.classList.add('fav-on');showToast(t('toast_fav_add'));}set(LS.favs,Array.from(favs));}
+function openOrder(carName){document.getElementById('orderCarName').textContent=carName;openOverlay('orderOverlay');}
+function submitOrder(){
+  const name=document.getElementById('ordName').value.trim();const phone=document.getElementById('ordPhone').value.trim();
+  if(phone.length<6){showToast(t('err_phone'),true);return;}
+  const lead={id:'L'+Date.now(),ts:Date.now(),type:'order',car:document.getElementById('orderCarName').textContent,name,phone,channel:document.getElementById('ordChannel').value,message:document.getElementById('ordMsg').value.trim()};
+  const leads=get(LS.leads,[]);leads.unshift(lead);set(LS.leads,leads.slice(0,200));
+  closeOverlay('orderOverlay');['ordName','ordPhone','ordMsg'].forEach(id=>document.getElementById(id).value='');showToast(t('toast_order'));
+}
+function openAuth(){openOverlay('authOverlay');}
+function switchAuthTab(tab){document.getElementById('regForm').style.display=tab==='reg'?'block':'none';document.getElementById('loginForm').style.display=tab==='login'?'block':'none';document.getElementById('tabReg').classList.toggle('active',tab==='reg');document.getElementById('tabLogin').classList.toggle('active',tab==='login');document.getElementById('authTitle').textContent=tab==='reg'?t('reg_title'):t('tab_login');}
+function doRegister(){const name=document.getElementById('regName').value.trim();const email=document.getElementById('regEmail').value.trim();const phone=document.getElementById('regPhone').value.trim();const p=document.getElementById('regPass').value;const p2=document.getElementById('regPass2').value;if(!name){showToast(t('err_name'),true);return;}if(!email&&!phone){showToast(t('err_contact'),true);return;}if(p.length<6){showToast(t('err_pass_len'),true);return;}if(p!==p2){showToast(t('err_pass_match'),true);return;}currentUser={name,email:email||phone,initials:initials(name)};set(LS.user,currentUser);closeOverlay('authOverlay');updateUserUI();showToast(t('toast_reg'));}
+function doLogin(){const id=document.getElementById('loginId').value.trim();const p=document.getElementById('loginPass').value;if(!id||!p){showToast(t('err_fields'),true);return;}const displayName=id.includes('@')?id.split('@')[0]:id;const n=displayName.charAt(0).toUpperCase()+displayName.slice(1);currentUser={name:n,email:id,initials:initials(n)};set(LS.user,currentUser);closeOverlay('authOverlay');updateUserUI();showToast(t('toast_login')+n+'!');}
+function doLogout(){if(!confirm(t('confirm_logout')))return;currentUser=null;set(LS.user,null);updateUserUI();showToast(t('toast_logout'));}
+function updateUserUI(){const btn=document.getElementById('authHeaderBtn');const hint=document.getElementById('revLoginHint');if(currentUser){btn.innerHTML=`<span class="user-badge"><span class="u-dot"></span>${esc(currentUser.name)}</span>`;btn.onclick=doLogout;if(hint)hint.style.display='none';}else{btn.innerHTML=t('btn_login');btn.onclick=openAuth;if(hint)hint.style.display='flex';}}
+const STATIC_REVIEWS=[
+  {stars:5,text:'Өте жақсы қызмет! Toyota Camry алдым, барлық процесс 2 күн ішінде аяқталды.',name:'Асқар Сейткали',date:'15 қараша 2024',car:'Toyota Camry 2023',av:'АС'},
+  {stars:5,text:'WhatsApp арқылы хабарластым, сол күні-ақ жауап берді. Hyundai Tucson үшін рахмет!',name:'Динара Мамытова',date:'3 желтоқсан 2024',car:'Hyundai Tucson 2024',av:'ДМ'},
+  {stars:5,text:'Кредит рәсімдеуге көп көмек берді, BMW алдым. Жасырын комиссия жоқ, барлығы ашық.',name:'Ерлан Батыров',date:'22 қаңтар 2025',car:'BMW 5 Series 2022',av:'ЕБ'},
+  {stars:4,text:'Машина жақсы, баға ақылға сыяды. Жеткізу бір күнге кешіккен болды, бірақ жалпы риза.',name:'Айгерім Нұрова',date:'8 ақпан 2025',car:'Kia Sportage 2024',av:'АН'},
+];
+function starsHtml(n){return'★'.repeat(n)+'☆'.repeat(5-n);}
+function renderReviews(){
+  const rail=document.getElementById('reviewsRail');
+  const saved=get(LS.reviews,[]);
+  const allCards=[
+    ...saved.map(r=>`<div class="rev-card" style="border-top:2px solid var(--accent)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <div class="rev-stars">${starsHtml(r.rating)}</div>
+        <span style="font-size:9px;background:var(--gray1);color:var(--accent);padding:3px 9px;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase">${t('your_rev')}</span>
+      </div>
+      <div class="rev-text">${esc(r.text)}</div>
+      <div class="rev-author">
+        <div class="rev-avatar">${esc(r.initials)}</div>
+        <div><div class="rev-name">${esc(r.userName)}</div><div class="rev-date">${esc(r.dateStr)}</div>${r.carName?`<div class="rev-car-tag">${esc(r.carName)}</div>`:''}</div>
+      </div>
+    </div>`),
+    ...STATIC_REVIEWS.map(r=>`<div class="rev-card">
+      <div class="rev-stars">${starsHtml(r.stars)}</div>
+      <div class="rev-text">${esc(r.text)}</div>
+      <div class="rev-author">
+        <div class="rev-avatar">${r.av}</div>
+        <div><div class="rev-name">${r.name}</div><div class="rev-date">${r.date}</div><div class="rev-car-tag">${r.car}</div></div>
+      </div>
+    </div>`)
+  ];
+  rail.innerHTML=allCards.join('');
+  const total=1200+saved.length;
+  document.getElementById('reviewCount').textContent=total+t('rev_count_fmt');
+}
+function handleAddReview(){if(!currentUser){openAuth();return;}setStar(0);document.getElementById('revCar').value='';document.getElementById('revText').value='';openOverlay('reviewOverlay');}
+function setStar(n){selectedStar=n;document.querySelectorAll('.star-btn').forEach((b,i)=>b.classList.toggle('on',i<n));const lk=['','Нашар','Қанағаттандырарлық','Жақсы','Өте жақсы','Тамаша'],lr=['','Плохо','Удовлетворительно','Хорошо','Очень хорошо','Отлично'],le=['','Poor','Fair','Good','Very Good','Excellent'];const labels=lang==='ru'?lr:lang==='en'?le:lk;document.getElementById('starLabel').textContent=n?labels[n]:t('star_hint');}
+function submitReview(){if(!currentUser){openAuth();return;}if(!selectedStar){showToast(t('err_star'),true);return;}const text=document.getElementById('revText').value.trim();if(!text){showToast(t('err_text'),true);return;}const item={rating:selectedStar,text,carName:document.getElementById('revCar').value.trim(),userName:currentUser.name,initials:currentUser.initials,dateStr:fmtDate(Date.now()),ts:Date.now()};const revs=get(LS.reviews,[]);revs.unshift(item);set(LS.reviews,revs.slice(0,100));closeOverlay('reviewOverlay');renderReviews();showToast(t('toast_rev'));document.getElementById('reviewsRail').scrollTo({left:0,behavior:'smooth'});}
+function openAdmin(){openOverlay('adminOverlay');const logged=get(LS.admin,false);document.getElementById('adminLoginBox').style.display=logged?'none':'block';document.getElementById('adminPanel').style.display=logged?'block':'none';if(logged){refreshAdminCounts();renderLeads();renderAdminCars();}}
+function doAdminLogin(){if(document.getElementById('adminPin').value!=='2026'){showToast(t('err_pin'),true);return;}set(LS.admin,true);document.getElementById('adminLoginBox').style.display='none';document.getElementById('adminPanel').style.display='block';document.getElementById('adminPin').value='';refreshAdminCounts();renderLeads();renderAdminCars();showToast(t('toast_admin'));}
+function doAdminLogout(){set(LS.admin,false);document.getElementById('adminLoginBox').style.display='block';document.getElementById('adminPanel').style.display='none';}
+function showATab(tab){document.getElementById('aLeadsPanel').style.display=tab==='leads'?'block':'none';document.getElementById('aCarsPanel').style.display=tab==='cars'?'block':'none';document.getElementById('aTabLeads').classList.toggle('active',tab==='leads');document.getElementById('aTabCars').classList.toggle('active',tab==='cars');}
+function refreshAdminCounts(){document.getElementById('leadsCount').textContent=get(LS.leads,[]).length;document.getElementById('carsCount').textContent=CARS.length;}
+function renderLeads(){
+  const box=document.getElementById('leadsList');const leads=get(LS.leads,[]);refreshAdminCounts();
+  if(!leads.length){box.innerHTML='<div class="empty-state">Клиент сұраныстары әлі жоқ</div>';return;}
+  box.innerHTML=leads.map(lead=>{const dt=fmtDate(lead.ts||Date.now());const cleanPhone=String(lead.phone||'').replace(/\D/g,'');const waMsg=encodeURIComponent('Сәлем, '+lead.name+'! AutoKZ-ден хабарласып жатырмыз.');
+    return`<div class="lead-card"><div class="lead-top"><div><div class="lead-name">${esc(lead.name||'—')}</div><div class="lead-phone">${esc(lead.phone||'—')}</div><div class="lead-meta">${dt} · ${esc(lead.channel||'WhatsApp')}</div>${lead.car?`<div class="lead-car-badge">${esc(lead.car)}</div>`:''}</div><div class="lead-btns"><a class="btn-wa-lead" href="https://wa.me/${cleanPhone}?text=${waMsg}" target="_blank"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 2a10 10 0 00-8.485 15.26L2 22l4.88-1.49A10 10 0 1012 2z"/></svg>WA</a><button class="btn-del" onclick="deleteLead('${lead.id}')">✕</button></div></div>${lead.message?`<div class="lead-msg">${esc(lead.message)}</div>`:''}</div>`;
+  }).join('');
+}
+function deleteLead(id){if(!confirm(t('confirm_del_lead')))return;const leads=get(LS.leads,[]).filter(l=>l.id!==id);set(LS.leads,leads);renderLeads();showToast(t('toast_lead_del'));}
+function clearAllLeads(){if(!confirm(t('confirm_del_all_leads')))return;set(LS.leads,[]);renderLeads();showToast(t('toast_all_lead_del'));}
+function renderAdminCars(){
+  const box=document.getElementById('adminCarsList');document.getElementById('carsCount').textContent=CARS.length;
+  if(!CARS.length){box.innerHTML='<div class="empty-state">Каталог бос</div>';return;}
+  box.innerHTML=CARS.map(c=>`<div class="admin-car-item"><div><div class="admin-car-name">${esc(c.name)} ${c.year}</div><div class="admin-car-meta">${fmtPrice(c.price)} ₸ · ${esc(c.type)} · ${c.condition==='new'?'Жаңа':'Қолданылған'}</div></div><button class="btn-del" onclick="deleteCar(${c.id})">✕ Өшіру</button></div>`).join('');
+}
+function addCar(){
+  const name=document.getElementById('cName').value.trim();const year=Number(document.getElementById('cYear').value);const price=Number(document.getElementById('cPrice').value);
+  if(!name||!year||!price){showToast(t('err_car_fields'),true);return;}
+  const img=document.getElementById('cImg').value.trim()||'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=800&q=80';
+  const newCar={id:Date.now(),name,year,price,transmission:document.getElementById('cTrans').value.trim()||'Автомат',engine:document.getElementById('cEng').value.trim()||'Бензин',mileage:document.getElementById('cMile').value.trim()||'0 км',type:document.getElementById('cType').value,condition:document.getElementById('cCond').value,credit:document.getElementById('cCredit').value==='true',badge:document.getElementById('cCond').value==='new'?'new':'hot',img,imgFb:img};
+  CARS.unshift(newCar);set(LS.cars,CARS);filterCars();renderAdminCars();refreshAdminCounts();['cName','cYear','cPrice','cTrans','cEng','cMile','cImg'].forEach(id=>document.getElementById(id).value='');showToast(t('toast_car_add'));
+}
+function deleteCar(id){if(!confirm(t('confirm_del_car')))return;CARS=CARS.filter(c=>Number(c.id)!==Number(id));set(LS.cars,CARS);filterCars();renderAdminCars();refreshAdminCounts();showToast(t('toast_car_del'));}
+function animCounters(){document.querySelectorAll('[data-count]').forEach(el=>{const target=parseInt(el.dataset.count);let cur=0;const step=Math.ceil(target/60);const timer=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(timer);}el.textContent=cur.toLocaleString('ru-KZ')+'+';},24);});}
+function wireDrawer(){const dr=document.getElementById('drawer');const open=()=>dr.classList.add('open');const close=()=>dr.classList.remove('open');document.getElementById('menuToggle').onclick=open;document.getElementById('drawerBg').onclick=close;document.getElementById('drawerClose').onclick=close;dr.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',close));}
+window.addEventListener('load',()=>{
+  document.getElementById('yearSpan').textContent=new Date().getFullYear();
+  wireDrawer();
+  currentUser=get(LS.user,null);
+  CARS=get(LS.cars,JSON.parse(JSON.stringify(BASE_CARS)));
+  if(!CARS||!CARS.length){CARS=JSON.parse(JSON.stringify(BASE_CARS));set(LS.cars,CARS);}
+  applyLang();
+  setTimeout(()=>{const loader=document.getElementById('loader');loader.style.opacity='0';setTimeout(()=>{loader.style.display='none';animCounters();},500);},1600);
+});
+</script>
+</body>
+</html>
